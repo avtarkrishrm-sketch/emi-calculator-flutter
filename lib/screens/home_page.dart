@@ -1,13 +1,11 @@
-//import 'dart:nativewrappers/_internal/vm/lib/math_patch.dart';
-
 import 'package:emi_calculator/constants/app_sizes.dart';
 import 'package:emi_calculator/utils/emi_calculator.dart';
-
 import 'package:emi_calculator/widgets/input_card.dart';
 import 'package:emi_calculator/widgets/pie_chart_card.dart';
 import 'package:emi_calculator/widgets/result_card.dart';
 import 'package:emi_calculator/widgets/gradient_background.dart';
 import 'package:flutter/material.dart';
+//import 'package:share_plus/share_plus.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -143,6 +141,56 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
+
+          actions: [
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'share') {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Share App feature is coming soon!"),
+                      duration: Duration(seconds: 4),
+                    ),
+                  );
+                }
+
+                if (value == 'about') {
+                  showAboutDialog(
+                    context: context,
+                    applicationName: 'EMI Calculator',
+                    applicationVersion: '1.0.0',
+
+                    applicationIcon: const CircleAvatar(
+                      radius: 28,
+                      backgroundColor: Colors.transparent,
+                      backgroundImage: AssetImage("assets/images/logo.png"),
+                    ),
+
+                    children: const [
+                      SizedBox(height: 10),
+
+                      Text(
+                        "A Simple and Professional EMI Calculator",
+                        textAlign: TextAlign.justify,
+                      ),
+
+                      SizedBox(height: 15),
+
+                      Text(
+                        "Developer: Krishna",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  );
+                }
+              },
+
+              itemBuilder: (context) => [
+                PopupMenuItem(value: 'share', child: Text("Share this App")),
+                PopupMenuItem(value: 'about', child: Text('About')),
+              ],
+            ),
+          ],
         ),
 
         body: SingleChildScrollView(
@@ -361,10 +409,20 @@ class _HomePageState extends State<HomePage> {
                 ),
 
                 const SizedBox(height: 20),
-                ResultCard(
-                  monthlyEMI: monthlyEMI,
-                  totalInterest: totalInterest,
-                  totalPayment: totalPayment,
+
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 700),
+
+                  transitionBuilder: (child, animation) {
+                    return ScaleTransition(scale: animation, child: child);
+                  },
+
+                  child: ResultCard(
+                    key: ValueKey(monthlyEMI),
+                    monthlyEMI: monthlyEMI,
+                    totalInterest: totalInterest,
+                    totalPayment: totalPayment,
+                  ),
                 ),
 
                 const SizedBox(height: AppSizes.gap),
