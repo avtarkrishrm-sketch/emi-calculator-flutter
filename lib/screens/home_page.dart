@@ -408,7 +408,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.gap),
 
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 700),

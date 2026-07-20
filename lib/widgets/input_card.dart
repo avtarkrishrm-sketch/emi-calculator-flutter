@@ -37,7 +37,7 @@ class InputCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 5),
       child: Card(
         elevation: 6,
         shadowColor: Colors.black26,

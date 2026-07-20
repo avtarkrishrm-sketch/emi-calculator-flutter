@@ -48,8 +48,6 @@ class ResultCard extends StatelessWidget {
 
             const SizedBox(height: 10),
 
-            //Text("Monthly EMI: ₹ ${monthlyEMI.toStringAsFixed(2)}"),
-            //_buildResultShow("Monthly EMI", monthlyEMI),
             Center(
               child: Column(
                 children: [
@@ -62,10 +60,9 @@ class ResultCard extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: 8),
+                  SizedBox(height: 5),
 
                   Text(
-                    //"₹  ${monthlyEMI.toStringAsFixed(2)}",
                     CurrencyFormatter.format(monthlyEMI),
 
                     style: const TextStyle(
@@ -78,13 +75,13 @@ class ResultCard extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSizes.gap),
 
             const Divider(),
 
             _buildResultShow("Total Interest Payble: ", totalInterest),
 
-            const Divider(height: 25),
+            const Divider(height: 20),
 
             _buildResultShow("Total Amount Payble: ", totalPayment),
           ],
